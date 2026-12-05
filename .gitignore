@@ -1,0 +1,46 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Virtual environment (managed by uv; uv.lock IS committed) ---
+.venv/
+venv/
+env/
+
+# --- Build / packaging ---
+build/
+dist/
+*.egg-info/
+*.egg
+wheels/
+.eggs/
+
+# --- Test, lint and coverage caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- Editors / IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Local tooling / session state ---
+.remember/
+.claude/settings.local.json
+
+# --- Manual-test leftovers ---
+disk-widget-test.bin
+*.log

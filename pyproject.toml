@@ -1,0 +1,32 @@
+[project]
+name = "disk-widget"
+version = "0.1.0"
+description = "Top-bar disk usage indicator for Ubuntu"
+readme = "README.md"
+authors = [
+    { name = "Jamie Scott", email = "74069327+jimjamscott22@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+disk-widget = "disk_widget:main"
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+python-preference = "only-system"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
