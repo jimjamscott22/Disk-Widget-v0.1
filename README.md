@@ -246,7 +246,7 @@ Two details make it agree with `df`:
 │   ├── autostart.py             writes/removes the login .desktop entry
 │   ├── indicator.py             the only GTK code: the top-bar AppIndicator
 │   └── icons/                   one SVG per state
-└── tests/                       41 tests, none need GTK or a desktop
+└── tests/                       45 tests, none need GTK or a desktop
 ```
 
 ### Design: keep GTK thin
