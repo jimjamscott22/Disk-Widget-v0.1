@@ -129,6 +129,45 @@ uv run disk-widget
 Press **Ctrl+C** in the terminal, or pick **Quit** from the menu, to stop it.
 Launching a second copy prints `disk-widget is already running.` and exits.
 
+### Startup script
+
+`scripts/disk-widget.sh` starts the widget from any directory without typing
+`uv run`. It uses the project's `.venv` directly, falls back to `uv run` if the
+venv is missing, and passes any arguments through:
+
+```bash
+./scripts/disk-widget.sh
+```
+
+```bash
+./scripts/disk-widget.sh --once
+```
+
+It also works through a symlink, so you can put it on your `PATH`:
+
+```bash
+ln -s "$PWD/scripts/disk-widget.sh" ~/.local/bin/disk-widget
+```
+
+### Desktop launcher
+
+To start the widget from the app grid (Super key, then type "Disk Widget"):
+
+```bash
+./scripts/install-launcher.sh
+```
+
+This writes `~/.local/share/applications/disk-widget.desktop`, which runs the
+startup script above. If the widget can't start, you get a desktop notification
+saying why. To remove the entry:
+
+```bash
+./scripts/install-launcher.sh --uninstall
+```
+
+> Like autostart, the launcher points at this folder. Rerun the install after
+> moving the project.
+
 ### One-shot mode (scripts)
 
 ```bash
@@ -246,7 +285,10 @@ Two details make it agree with `df`:
 │   ├── autostart.py             writes/removes the login .desktop entry
 │   ├── indicator.py             the only GTK code: the top-bar AppIndicator
 │   └── icons/                   one SVG per state
-└── tests/                       45 tests, none need GTK or a desktop
+├── scripts/
+│   ├── disk-widget.sh           startup script (venv, or uv fallback)
+│   └── install-launcher.sh      adds/removes the app-grid launcher
+└── tests/                       51 tests, none need GTK or a desktop
 ```
 
 ### Design: keep GTK thin
@@ -298,6 +340,7 @@ uv run disk-widget --once; echo "exit=$?"; df -h /
 | `ModuleNotFoundError: No module named 'gi'` | The venv wasn't built on the system Python with `--system-site-packages`. Delete `.venv` and redo Installation step 3. |
 | `ValueError: unknown config keys` | A typo in `config.toml`. Check key names against the Configuration table. |
 | Autostart stopped working | The project folder moved. Rerun `--install-autostart`. |
+| App-grid launcher does nothing | The project folder moved, or `.venv` is missing. Rerun `scripts/install-launcher.sh`, or redo Installation step 3. |
 | Warning `libayatana-appindicator is deprecated` in the terminal | Harmless message from the system library; the widget works normally. |
 
 ## Roadmap (stretch goals)
