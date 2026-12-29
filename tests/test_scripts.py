@@ -33,16 +33,25 @@ def test_launcher_works_through_a_symlink(tmp_path):
     assert r.returncode in (0, 1, 2, 3), r.stderr
 
 
-def test_launcher_fails_clearly_without_venv_or_uv(tmp_path):
+def test_launcher_without_venv_points_to_setup_and_never_calls_uv(tmp_path):
+    # `uv run` would create an isolated venv that cannot see the GTK bindings.
     copy = tmp_path / "proj"
     (copy / "scripts").mkdir(parents=True)
     shutil.copy(LAUNCHER, copy / "scripts")
-    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
-    if shutil.which("uv", path=env["PATH"]):
-        pytest.skip("uv is installed system-wide")
+    fake_uv = tmp_path / "bin" / "uv"
+    fake_uv.parent.mkdir()
+    fake_uv.write_text(f'#!/bin/sh\ntouch "{tmp_path}/uv-called"\n')
+    fake_uv.chmod(0o755)
+    # Shadow notify-send so the test never pops up a real notification.
+    fake_notify = tmp_path / "bin" / "notify-send"
+    fake_notify.write_text("#!/bin/sh\n")
+    fake_notify.chmod(0o755)
+    env = {"PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "HOME": str(tmp_path)}
     r = run([copy / "scripts" / "disk-widget.sh"], env=env)
     assert r.returncode == 1
     assert "no virtual environment" in r.stderr
+    assert f"{copy}/scripts/setup.sh" in r.stderr
+    assert not (tmp_path / "uv-called").exists()
 
 
 def env_with_data_home(tmp_path):

@@ -20,8 +20,5 @@ if [[ -x "$venv_python" ]]; then
     exec "$venv_python" -m disk_widget "$@"
 fi
 
-if command -v uv >/dev/null 2>&1; then
-    exec uv run --project "$project_dir" disk-widget "$@"
-fi
-
-fail "no virtual environment at $project_dir/.venv and uv is not on PATH. See README, Installation step 3."
+# No `uv run` fallback: it would create a venv that cannot see the GTK bindings.
+fail "no virtual environment at $project_dir/.venv. Create it with: $project_dir/scripts/setup.sh"
