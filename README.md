@@ -141,8 +141,8 @@ Launching a second copy prints `disk-widget is already running.` and exits.
 ### Startup script
 
 `scripts/disk-widget.sh` starts the widget from any directory without typing
-`uv run`. It uses the project's `.venv` directly, falls back to `uv run` if the
-venv is missing, and passes any arguments through:
+`uv run`. It uses the project's `.venv` directly and passes any arguments through.
+If the venv is missing, it stops and tells you to run `scripts/setup.sh`:
 
 ```bash
 ./scripts/disk-widget.sh
@@ -296,7 +296,7 @@ Two details make it agree with `df`:
 │   └── icons/                   one SVG per state
 ├── scripts/
 │   ├── setup.sh                 creates or repairs .venv
-│   ├── disk-widget.sh           startup script (venv, or uv fallback)
+│   ├── disk-widget.sh           startup script (uses .venv)
 │   └── install-launcher.sh      adds/removes the app-grid launcher
 └── tests/                       57 tests, none need GTK or a desktop
 ```
