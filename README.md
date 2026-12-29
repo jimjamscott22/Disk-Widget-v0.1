@@ -90,7 +90,16 @@ shows the current name.
 
 ### 3. Create the environment
 
-From the project folder, build the venv on the **system** Python with system
+From the project folder:
+
+```bash
+./scripts/setup.sh
+```
+
+It checks the GTK bindings, builds `.venv` if it is missing or can't see them, and
+syncs the dependencies. It is safe to rerun.
+
+To do the same by hand, build the venv on the **system** Python with system
 site-packages visible, then sync:
 
 ```bash
@@ -286,9 +295,10 @@ Two details make it agree with `df`:
 │   ├── indicator.py             the only GTK code: the top-bar AppIndicator
 │   └── icons/                   one SVG per state
 ├── scripts/
+│   ├── setup.sh                 creates or repairs .venv
 │   ├── disk-widget.sh           startup script (venv, or uv fallback)
 │   └── install-launcher.sh      adds/removes the app-grid launcher
-└── tests/                       51 tests, none need GTK or a desktop
+└── tests/                       57 tests, none need GTK or a desktop
 ```
 
 ### Design: keep GTK thin
@@ -337,7 +347,7 @@ uv run disk-widget --once; echo "exit=$?"; df -h /
 | --- | --- |
 | Nothing appears in the top bar | Make sure the AppIndicators extension is enabled (see Installation step 1). |
 | Icon shows but no label | Some AppIndicators extension versions have a "show labels" option; turn it on. |
-| `ModuleNotFoundError: No module named 'gi'` | The venv wasn't built on the system Python with `--system-site-packages`. Delete `.venv` and redo Installation step 3. |
+| `ModuleNotFoundError: No module named 'gi'` | The venv wasn't built on the system Python with `--system-site-packages`. Run `scripts/setup.sh` to rebuild it. |
 | `ValueError: unknown config keys` | A typo in `config.toml`. Check key names against the Configuration table. |
 | Autostart stopped working | The project folder moved. Rerun `--install-autostart`. |
 | App-grid launcher does nothing | The project folder moved, or `.venv` is missing. Rerun `scripts/install-launcher.sh`, or redo Installation step 3. |
